@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#102f35"><title>LeichterSparen · Version 0.4</title>
+<meta name="theme-color" content="#102f35"><title>LeichterSparen · Version 0.5</title>
 <style>
 :root{--bg:#0b2024;--panel:#12343a;--panel2:#19434a;--gold:#d4b477;--muted:#9db3b3;--text:#f4f6f2;--green:#64c69a;--red:#f08b83;--line:#285057}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:92px}.wrap{max-width:760px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 22px}.brand{font-weight:800;letter-spacing:1.4px}.brand span{color:var(--gold)}.month{color:var(--muted);font-size:12px}.hero{background:linear-gradient(135deg,#17434a,#102f35);border:1px solid #28545a;border-radius:24px;padding:23px;margin-bottom:16px}.eyebrow{font-size:11px;letter-spacing:1.3px;color:#b6c9c5;text-transform:uppercase}.balance{font-size:36px;font-weight:750;margin:8px 0 2px;letter-spacing:-1px}.sub,.muted{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.stat,.card{background:var(--panel);border:1px solid #23484d;border-radius:17px;padding:15px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:20px;margin-top:5px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 11px}.sectionhead h2{font-size:17px;margin:0}.link{color:var(--gold);font-size:13px;border:0;background:none;cursor:pointer}.budgetrow,.envelope-head{display:flex;justify-content:space-between;gap:10px;margin:14px 0 7px}.budgetrow span:first-child{color:#dfe8e3}.bar{height:7px;background:#29494d;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);border-radius:9px}.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:13px;background:var(--gold);color:#152d2f;padding:13px 15px;font-weight:700;font-size:14px;cursor:pointer}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid #31585d}.btn.danger{background:#572f32;color:#ffd9d5}.nav{position:fixed;bottom:0;left:0;right:0;background:#0e292e;border-top:1px solid #24464b;display:flex;justify-content:center;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));z-index:5}.navin{width:min(760px,100%);display:grid;grid-template-columns:repeat(6,1fr);gap:2px}.nav button{background:none;border:0;color:var(--muted);padding:7px 1px;font-size:9px;cursor:pointer}.nav button.active{color:var(--gold)}.nav b{display:block;font-size:17px;margin-bottom:3px}.view{display:none}.view.active{display:block}.tx{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 2px;border-bottom:1px solid #25464b}.tx:last-child{border-bottom:0}.tx small{display:block;color:var(--muted);margin-top:3px}.negative{color:var(--red);font-weight:700}.positive{color:var(--green);font-weight:700}.txactions{display:flex;gap:6px;margin-left:5px}.txactions button{background:#21464b;color:var(--gold);border:0;border-radius:8px;padding:7px 9px}.formgrid{display:grid;gap:11px}.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}.field input,.field select{width:100%;background:#0d292e;border:1px solid #31545a;color:var(--text);border-radius:11px;padding:13px;font-size:15px}.hidden{display:none!important}.pill{font-size:11px;border-radius:20px;background:#24484d;padding:5px 9px;color:#c6d6d0}.goal{display:flex;justify-content:space-between;align-items:center;gap:10px}.empty{color:var(--muted);font-size:13px;padding:16px 0}.note{font-size:11px;line-height:1.5;color:var(--muted);margin-top:20px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{font-size:12px;color:var(--muted)}.monthpick{background:#0d292e;color:var(--text);border:1px solid #31545a;border-radius:10px;padding:8px}.envelopes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.env{background:var(--panel);border:1px solid #285057;border-radius:16px;padding:14px}.env h3{font-size:14px;margin:0}.env .amount{font-size:19px;font-weight:750;margin:10px 0 4px}.env .meta{font-size:11px;color:var(--muted);line-height:1.5}.env input{width:100%;margin-top:9px;background:#0d292e;border:1px solid #31545a;color:var(--text);border-radius:9px;padding:9px}.badge{display:inline-block;font-size:10px;padding:4px 7px;border-radius:12px;background:#24484d;color:#c6d6d0;margin-top:7px}.full{grid-column:1/-1}
@@ -21,7 +21,7 @@
 
 <section id="transactions" class="view"><div class="sectionhead"><h2>Buchungen</h2><button class="link" onclick="openForm('expense')">＋ Neu</button></div><div class="field" style="margin-bottom:12px"><label>Monat anzeigen</label><input class="monthpick" type="month" id="filterMonth" onchange="render()"></div><div class="card" id="allTransactions"></div></section>
 
-<section id="envelopes" class="view"><div class="sectionhead"><h2>Deine Bargeld- & Budgetumschläge</h2><span class="pill">Version 0.4</span></div><p class="mini">Lege für jeden Umschlag ein Monatsbudget fest. Bargeld- und Kartenausgaben werden getrennt ausgewiesen und dem passenden Umschlag belastet.</p><div class="card"><div class="budgetrow"><span>Monatliches variables Budget</span><b id="variablePool">900,00 €</b></div><div class="budgetrow"><span>Auf Umschläge verteilt</span><b id="allocatedTotal">0,00 €</b></div><div class="budgetrow"><span>Noch nicht verteilt</span><b id="unallocated">900,00 €</b></div></div><div class="sectionhead"><h2>Monatsbudgets festlegen</h2></div><div class="envelopes" id="envelopeCards"></div><div class="sectionhead"><h2>Ausgaben nach Umschlag</h2></div><div class="card" id="envelopeActivity"></div><div class="sectionhead"><h2>Umschlag-Verlauf</h2></div><div class="card" id="envelopeHistory"></div></section>
+<section id="envelopes" class="view"><div class="sectionhead"><h2>Deine Bargeld- & Budgetumschläge</h2><span class="pill">Version 0.5</span></div><p class="mini">Lege für jeden Umschlag das Budget für den aktuellen Monat fest. Jeder Monat wird separat gespeichert; spätere Änderungen verändern keine vergangenen Monatsbudgets. Bargeld- und Kartenausgaben werden getrennt ausgewiesen.</p><div class="card"><div class="budgetrow"><span>Monatliches variables Budget</span><b id="variablePool">900,00 €</b></div><div class="budgetrow"><span>Auf Umschläge verteilt</span><b id="allocatedTotal">0,00 €</b></div><div class="budgetrow"><span>Noch nicht verteilt</span><b id="unallocated">900,00 €</b></div></div><div class="sectionhead"><h2>Zusatzbudget</h2></div><div class="card"><div class="budgetrow"><span>Zusätzliche Einnahmen im Zusatzbudget</span><b id="extraPoolBalance">0,00 €</b></div><p class="mini">Hier landen Extras, die du beim Erfassen nicht direkt einem Umschlag zugeordnet hast. Du kannst sie anschließend verteilen.</p><div class="grid2"><div class="field"><label>Ziel-Umschlag</label><select id="allocateTarget"></select></div><div class="field"><label>Betrag (€)</label><input id="allocateAmount" type="number" min="0.01" step="0.01" placeholder="0,00"></div></div><button class="btn" onclick="allocateExtra()">Zusatzbudget verteilen</button><div class="mini" id="allocationHistory"></div></div><div class="sectionhead"><h2>Umschläge verwalten</h2><button class="link" onclick="addEnvelope()">＋ Hinzufügen</button></div><div class="envelopes" id="envelopeCards"></div><div class="sectionhead"><h2>Ausgaben nach Umschlag</h2></div><div class="card" id="envelopeActivity"></div><div class="sectionhead"><h2>Umschlag-Verlauf</h2></div><div class="card" id="envelopeHistory"></div></section>
 
 <section id="savings" class="view"><div class="sectionhead"><h2>Deine Sparziele</h2><button class="link" onclick="show('plan')">Beträge ändern →</button></div><div class="card" id="savingsCard"></div></section>
 
@@ -33,11 +33,11 @@
  <div class="field"><label>Art</label><select id="type" onchange="updateCategories()"><option value="expense">Ausgabe</option><option value="income">Einnahme</option></select></div>
  <div class="field"><label>Beschreibung</label><input id="description" placeholder="z. B. Einkauf, Tanken"></div>
  <div class="grid2"><div class="field"><label>Betrag in Euro</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="0,00" inputmode="decimal"></div><div class="field"><label>Datum</label><input id="entryDate" type="date"></div></div>
- <div class="field"><label>Kategorie / Umschlag</label><select id="category"></select></div>
+ <div class="field"><label>Kategorie / Umschlag</label><select id="category"></select></div><div class="field hidden" id="extraModeField"><label>Zusätzliche Einnahme verwenden</label><select id="extraMode"><option value="pool">Ins Zusatzbudget legen</option><option value="direct">Direkt einem Umschlag zuordnen</option></select></div><div class="field hidden" id="directTargetField"><label>Ziel-Umschlag</label><select id="directTarget"></select></div>
  <div class="field" id="paymentField"><label>Zahlungsart</label><select id="payment"><option value="cash">Bargeld</option><option value="card">Kartenzahlung</option></select></div>
  <button class="btn" onclick="saveEntry()">Buchung speichern</button><button id="cancelEdit" class="btn secondary hidden" onclick="resetForm()">Bearbeiten abbrechen</button>
  </div></section>
-<p class="note">LeichterSparen · Version 0.4 · Daten werden lokal in diesem Browser gespeichert. Umschlag-Restbestände werden in den Folgemonat übertragen. Noch keine Cloud-Synchronisierung, Apple-Anmeldung oder echte PIN-Sicherheit eingerichtet. Bitte vorerst keine besonders sensiblen Daten eintragen. Für die Nutzung auf mehreren Geräten ist eine sichere Cloud-Anbindung erforderlich.</p>
+<p class="note">LeichterSparen · Version 0.5 · Daten werden lokal in diesem Browser gespeichert. Umschlag-Restbestände werden in den Folgemonat übertragen. Noch keine Cloud-Synchronisierung, Apple-Anmeldung oder echte PIN-Sicherheit eingerichtet. Bitte vorerst keine besonders sensiblen Daten eintragen. Für die Nutzung auf mehreren Geräten ist eine sichere Cloud-Anbindung erforderlich.</p>
 </main>
 <nav class="nav"><div class="navin">
 <button class="active" data-view="dashboard" onclick="show('dashboard')"><b>⌂</b>Übersicht</button>
@@ -50,12 +50,14 @@
 
 <script>
 const defaults={income:2350,fixed:350,fuel:300,savingsCash:500,savingsETF:300};
-const envelopeNames=['Lebensmittel','Freizeit','Essen gehen','Kleidung','Urlaub','Sonstiges'];
-let plan={...defaults},entries=[],envelopeBudgets={},editingId=null;
+let plan={...defaults},entries=[],envelopeBudgets={},envelopeBudgetHistory={},editingId=null;
+let envelopeNames=['Lebensmittel','Freizeit','Essen gehen','Kleidung','Urlaub','Sonstiges'];
 try{
  plan={...defaults,...JSON.parse(localStorage.getItem('leichtersparen_plan')||'{}')};
  entries=JSON.parse(localStorage.getItem('leichtersparen_entries')||'[]');
  envelopeBudgets=JSON.parse(localStorage.getItem('leichtersparen_envelope_budgets')||'{}');
+ envelopeBudgetHistory=JSON.parse(localStorage.getItem('leichtersparen_envelope_budget_history')||'{}');
+ envelopeNames=JSON.parse(localStorage.getItem('leichtersparen_envelope_names')||'null')||envelopeNames;
 }catch(e){}
 envelopeNames.forEach(n=>{if(typeof envelopeBudgets[n]!=='number')envelopeBudgets[n]=0});
 const euro=n=>Number(n||0).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
@@ -63,9 +65,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const monthKey=d=>{let x=new Date(d+'T12:00:00');return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}`};
 const localDate=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const currentMonth=()=>monthKey(localDate());
+// Migration: bisherige globale Umschlagbudgets gelten ab jetzt nur noch im aktuellen Monat.
+if(!Object.keys(envelopeBudgetHistory).length){envelopeBudgetHistory[currentMonth()]=Object.fromEntries(envelopeNames.map(n=>[n,Number(envelopeBudgets[n]||0)]));}
 document.getElementById('monthLabel').textContent=new Date().toLocaleDateString('de-DE',{month:'long',year:'numeric'});
 document.getElementById('filterMonth').value=currentMonth();document.getElementById('statsMonth').value=currentMonth();
-function persist(){localStorage.setItem('leichtersparen_plan',JSON.stringify(plan));localStorage.setItem('leichtersparen_entries',JSON.stringify(entries));localStorage.setItem('leichtersparen_envelope_budgets',JSON.stringify(envelopeBudgets))}
+function persist(){localStorage.setItem('leichtersparen_plan',JSON.stringify(plan));localStorage.setItem('leichtersparen_entries',JSON.stringify(entries));localStorage.setItem('leichtersparen_envelope_budgets',JSON.stringify(envelopeBudgets));localStorage.setItem('leichtersparen_envelope_budget_history',JSON.stringify(envelopeBudgetHistory));localStorage.setItem('leichtersparen_envelope_names',JSON.stringify(envelopeNames))}
 function monthEntries(month){return entries.filter(e=>monthKey(e.date)===month)}
 function variablePool(){return Math.max(0,Number(plan.income)-Number(plan.fixed)-Number(plan.fuel)-Number(plan.savingsCash)-Number(plan.savingsETF))}
 function monthTotals(month){
@@ -74,7 +78,8 @@ function monthTotals(month){
  let fixedActual=expenses.filter(e=>e.category==='Fixkosten').reduce((a,e)=>a+Number(e.amount),0),fuelActual=expenses.filter(e=>e.category==='Tanken').reduce((a,e)=>a+Number(e.amount),0);
  let variable=expenses.filter(e=>!['Fixkosten','Tanken'].includes(e.category)).reduce((a,e)=>a+Number(e.amount),0);
  let over=Math.max(0,fixedActual-plan.fixed)+Math.max(0,fuelActual-plan.fuel);
- let remaining=Number(plan.income)+extraIncome-Number(plan.savingsCash)-Number(plan.savingsETF)-Number(plan.fixed)-Number(plan.fuel)-variable-over;
+ let poolIncome=income.filter(e=>e.extraMode!=='direct').reduce((a,e)=>a+Number(e.amount),0);
+ let remaining=Number(plan.income)+poolIncome-Number(plan.savingsCash)-Number(plan.savingsETF)-Number(plan.fixed)-Number(plan.fuel)-variable-over;
  return {es,totalExpense,extraIncome,remaining,variable,fixedActual,fuelActual};
 }
 function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));render()}
@@ -82,27 +87,32 @@ function openForm(type,id=null){
  editingId=id;let e=id?entries.find(x=>x.id===id):null;
  document.getElementById('type').value=e?.type||type;document.getElementById('formTitle').textContent=e?'Buchung bearbeiten':type==='expense'?'Neue Ausgabe':'Neue Einnahme';
  document.getElementById('description').value=e?.description||'';document.getElementById('amount').value=e?.amount??'';document.getElementById('entryDate').value=e?.date||localDate();
- document.getElementById('payment').value=e?.payment||'cash';updateCategories(e?.category);document.getElementById('cancelEdit').classList.toggle('hidden',!e);show('entry');
+ document.getElementById('payment').value=e?.payment||'cash';document.getElementById('extraMode').value=e?.extraMode||'pool';updateCategories(e?.category);document.getElementById('extraMode').onchange=()=>updateCategories(e?.category);document.getElementById('type').onchange=()=>updateCategories();if(e?.directTarget)document.getElementById('directTarget').value=e.directTarget;document.getElementById('cancelEdit').classList.toggle('hidden',!e);show('entry');
 }
 function updateCategories(selected){
- let type=document.getElementById('type').value,opts=type==='income'?['Gehalt','Nebenverdienst','Erstattung','Sonstiges']:['Lebensmittel','Freizeit','Essen gehen','Kleidung','Urlaub','Sonstiges','Tanken','Fixkosten'];
- let sel=document.getElementById('category');sel.innerHTML=opts.map(x=>`<option>${x}</option>`).join('');
+ let type=document.getElementById('type').value,opts=type==='income'?['Zusätzliche Einnahme']:([...envelopeNames,'Tanken','Fixkosten']);
+ let sel=document.getElementById('category');sel.innerHTML=opts.map(x=>`<option>${esc(x)}</option>`).join('');
  if(selected&&opts.includes(selected))sel.value=selected;
  document.getElementById('paymentField').classList.toggle('hidden',type!=='expense');
+ document.getElementById('extraModeField').classList.toggle('hidden',type!=='income');
+ document.getElementById('directTargetField').classList.toggle('hidden',type!=='income'||document.getElementById('extraMode').value!=='direct');
+ refreshTargetOptions();
 }
+function refreshTargetOptions(){let html=envelopeNames.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');document.getElementById('directTarget').innerHTML=html;document.getElementById('allocateTarget').innerHTML=html;}
 function resetForm(){editingId=null;document.getElementById('description').value='';document.getElementById('amount').value='';document.getElementById('cancelEdit').classList.add('hidden');show('transactions')}
 function saveEntry(){
  let type=document.getElementById('type').value,description=document.getElementById('description').value.trim(),amount=Number(document.getElementById('amount').value),category=document.getElementById('category').value,date=document.getElementById('entryDate').value,payment=document.getElementById('payment').value;
  if(!description||!Number.isFinite(amount)||amount<=0||!date){alert('Bitte Beschreibung, Datum und einen gültigen Betrag eingeben.');return}
  let old=editingId?entries.find(e=>e.id===editingId):null;
- let item={id:editingId||Date.now(),type,description,amount,category,date,payment:type==='expense'?payment:undefined};
+ let extraMode=document.getElementById('extraMode').value;let item={id:editingId||Date.now(),type,description,amount,category:type==='income'?'Zusätzliche Einnahme':category,date,payment:type==='expense'?payment:undefined,extraMode:type==='income'?extraMode:undefined,directTarget:type==='income'&&extraMode==='direct'?document.getElementById('directTarget').value:undefined};
  if(editingId)entries=entries.map(e=>e.id===editingId?item:e);else entries.unshift(item);
  persist();editingId=null;document.getElementById('description').value='';document.getElementById('amount').value='';document.getElementById('cancelEdit').classList.add('hidden');show('dashboard');
 }
 function deleteEntry(id){if(!confirm('Möchtest du diese Buchung wirklich löschen?'))return;entries=entries.filter(e=>e.id!==id);persist();render()}
 function txHtml(e,actions=false){
- let pay=e.type==='expense'?(e.payment==='card'?'Karte':'Bargeld'):'Einnahme';
- return `<div class="tx"><div style="min-width:0;flex:1">${esc(e.description)}<small>${esc(e.category)} · ${pay} · ${new Date(e.date+'T12:00:00').toLocaleDateString('de-DE')}</small></div><div class="${e.type==='income'?'positive':'negative'}">${e.type==='income'?'+':'−'}${euro(e.amount)}</div>${actions?`<div class="txactions"><button aria-label="Bearbeiten" onclick="openForm('${e.type}',${e.id})">✎</button><button aria-label="Löschen" onclick="deleteEntry(${e.id})">×</button></div>`:''}</div>`;
+ let pay=e.type==='expense'?(e.payment==='card'?'Karte':'Bargeld'):e.type==='allocation'?'Verteilung':'Einnahme';
+ if(e.type==='allocation')return `<div class="tx"><div style="min-width:0;flex:1">${esc(e.description)}<small>${esc(e.category)} · Zusatzbudget · ${new Date(e.date+'T12:00:00').toLocaleDateString('de-DE')}</small></div><div class="positive">${euro(e.amount)}</div></div>`;
+ return `<div class="tx"><div style="min-width:0;flex:1">${esc(e.description)}<small>${esc(e.category)} · ${pay} · ${new Date(e.date+'T12:00:00').toLocaleDateString('de-DE')}${e.type==='income'&&e.extraMode==='direct'?' · direkt: '+esc(e.directTarget):e.type==='income'?' · Zusatzbudget':''}</small></div><div class="${e.type==='income'?'positive':'negative'}">${e.type==='income'?'+':'−'}${euro(e.amount)}</div>${actions?`<div class="txactions"><button aria-label="Bearbeiten" onclick="openForm('${e.type}',${e.id})">✎</button><button aria-label="Löschen" onclick="deleteEntry(${e.id})">×</button></div>`:''}</div>`;
 }
 function savePlan(){
  let vals={income:'pIncome',fixed:'pFixed',fuel:'pFuel',savingsCash:'pCash',savingsETF:'pETF'},next={};
@@ -110,16 +120,22 @@ function savePlan(){
  plan=next;persist();alert('Dein Monatsplan wurde gespeichert.');show('dashboard');
 }
 function fillPlan(){document.getElementById('pIncome').value=plan.income;document.getElementById('pFixed').value=plan.fixed;document.getElementById('pFuel').value=plan.fuel;document.getElementById('pCash').value=plan.savingsCash;document.getElementById('pETF').value=plan.savingsETF}
+function addEnvelope(){let name=prompt('Wie soll der neue Umschlag heißen?');if(!name)return;name=name.trim();if(!name||envelopeNames.some(n=>n.toLowerCase()===name.toLowerCase())){alert('Bitte einen neuen, eindeutigen Namen eingeben.');return}envelopeNames.push(name);envelopeBudgets[name]=0;envelopeBudgetHistory[currentMonth()]={...(envelopeBudgetHistory[currentMonth()]||{}),[name]:0};persist();render()}
+function renameEnvelope(oldName){let name=prompt('Neuer Name für „'+oldName+'“:',oldName);if(!name)return;name=name.trim();if(!name||envelopeNames.some(n=>n.toLowerCase()===name.toLowerCase())){alert('Bitte einen neuen, eindeutigen Namen eingeben.');return}envelopeNames=envelopeNames.map(n=>n===oldName?name:n);envelopeBudgets[name]=envelopeBudgets[oldName]||0;delete envelopeBudgets[oldName];Object.keys(envelopeBudgetHistory).forEach(m=>{if(Object.prototype.hasOwnProperty.call(envelopeBudgetHistory[m],oldName)){envelopeBudgetHistory[m][name]=envelopeBudgetHistory[m][oldName];delete envelopeBudgetHistory[m][oldName]}});entries=entries.map(e=>({...e,category:e.category===oldName?name:e.category,directTarget:e.directTarget===oldName?name:e.directTarget}));persist();render()}
+function removeEnvelope(name){if(entries.some(e=>e.category===name||e.directTarget===name)){alert('Dieser Umschlag enthält bereits Buchungen oder Zuordnungen. Damit deine Historie erhalten bleibt, kann er nicht gelöscht werden. Du kannst ihn stattdessen umbenennen.');return}if(!confirm('Umschlag „'+name+'“ wirklich entfernen?'))return;envelopeNames=envelopeNames.filter(n=>n!==name);delete envelopeBudgets[name];Object.keys(envelopeBudgetHistory).forEach(m=>delete envelopeBudgetHistory[m][name]);persist();render()}
+function extraPoolBalance(month){let es=monthEntries(month);let added=es.filter(e=>e.type==='income'&&e.extraMode!=='direct').reduce((a,e)=>a+Number(e.amount),0);let used=es.filter(e=>e.type==='allocation').reduce((a,e)=>a+Number(e.amount),0);return added-used}
+function allocateExtra(){let amount=Number(document.getElementById('allocateAmount').value),target=document.getElementById('allocateTarget').value,month=currentMonth();if(!Number.isFinite(amount)||amount<=0){alert('Bitte einen gültigen Betrag eingeben.');return}if(amount>extraPoolBalance(month)+0.001){alert('Der Betrag ist höher als dein verfügbares Zusatzbudget.');return}entries.unshift({id:Date.now(),type:'allocation',description:'Verteilung aus Zusatzbudget',amount,category:target,date:localDate()});document.getElementById('allocateAmount').value='';persist();render();alert('Zusatzbudget wurde dem Umschlag zugeordnet.')}
 function saveEnvelopeBudgets(){
  let next={};envelopeNames.forEach((n,i)=>{let v=Number(document.getElementById('envBudget'+i).value);if(!Number.isFinite(v)||v<0){alert('Bitte gültige, nicht negative Umschlagbudgets eingeben.');return}next[n]=v});
  if(envelopeNames.some((n,i)=>!Number.isFinite(Number(document.getElementById('envBudget'+i).value))||Number(document.getElementById('envBudget'+i).value)<0))return;
  if(Object.values(next).reduce((a,b)=>a+b,0)>variablePool()+0.001){alert('Die Summe deiner Umschlagbudgets ist höher als dein variables Monatsbudget. Bitte passe die Beträge an.');return}
- envelopeBudgets=next;persist();render();alert('Umschlagbudgets gespeichert.');
+ envelopeBudgets=next;envelopeBudgetHistory[currentMonth()]={...next};persist();render();alert('Umschlagbudgets für '+monthLabel(currentMonth())+' gespeichert. Frühere Monate bleiben unverändert.');
 }
 function addMonths(key,count){let [y,m]=key.split('-').map(Number);let d=new Date(y,m-1+count,1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`}
 function monthLabel(key){let [y,m]=key.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('de-DE',{month:'long',year:'numeric'})}
 function envelopeStats(name,month){
- const budget=Number(envelopeBudgets[name]||0);
+ const budgetFor=m=>{const es=monthEntries(m);const base=Number(envelopeBudgetHistory[m]?.[name]||0);const direct=es.filter(e=>e.type==='income'&&e.extraMode==='direct'&&e.directTarget===name).reduce((a,e)=>a+Number(e.amount),0);const allocated=es.filter(e=>e.type==='allocation'&&e.category===name).reduce((a,e)=>a+Number(e.amount),0);return base+direct+allocated};
+ const budget=budgetFor(month);
  const dates=entries.map(e=>e.date).filter(Boolean).map(monthKey).sort();
  const start=dates.length?dates[0]:currentMonth();
  let opening=0, cursor=start, guard=0, total=0,cash=0,card=0;
@@ -128,30 +144,31 @@ function envelopeStats(name,month){
   const es=monthEntries(cursor).filter(e=>e.type==='expense'&&e.category===name);
   const spent=es.reduce((a,e)=>a+Number(e.amount),0);
   if(cursor===month){total=spent;cash=es.filter(e=>e.payment!=='card').reduce((a,e)=>a+Number(e.amount),0);card=es.filter(e=>e.payment==='card').reduce((a,e)=>a+Number(e.amount),0);}
-  opening += budget-spent;
+  opening += budgetFor(cursor)-spent;
   cursor=addMonths(cursor,1);
  }
- const previous=month===start?0:(()=>{let bal=0,c=start,g=0;while(c<month&&g++<240){bal+=budget-monthEntries(c).filter(e=>e.type==='expense'&&e.category===name).reduce((a,e)=>a+Number(e.amount),0);c=addMonths(c,1)}return bal;})();
+ const previous=month===start?0:(()=>{let bal=0,c=start,g=0;while(c<month&&g++<240){bal+=budgetFor(c)-monthEntries(c).filter(e=>e.type==='expense'&&e.category===name).reduce((a,e)=>a+Number(e.amount),0);c=addMonths(c,1)}return bal;})();
  return {total,cash,card,budget,carry:previous,left:opening};
 }
 function render(){
  let month=currentMonth(),t=monthTotals(month);
  document.getElementById('remaining').textContent=euro(t.remaining);document.getElementById('income').textContent=euro(plan.income+t.extraIncome);document.getElementById('spent').textContent=euro(t.totalExpense);document.getElementById('extraIncome').textContent=euro(t.extraIncome);
- let allocated=Object.values(envelopeBudgets).reduce((a,b)=>a+Number(b||0),0);
+ let allocated=envelopeNames.reduce((a,n)=>a+envelopeStats(n,month).budget,0);
  document.getElementById('envelopeLeft').textContent=euro(Math.max(0,variablePool()-monthEntries(month).filter(e=>e.type==='expense'&&envelopeNames.includes(e.category)).reduce((a,e)=>a+Number(e.amount),0)));
  let rows=[['Fixkosten',plan.fixed],['Tanken',plan.fuel],['Tagesgeld',plan.savingsCash],['ETF-Sparplan',plan.savingsETF]];
  document.getElementById('budgetCard').innerHTML=rows.map(([n,v])=>`<div class="budgetrow"><span>${n}</span><b>${euro(v)}</b></div>`).join('')+`<div class="budgetrow"><span>Übrig für variable Ausgaben</span><b style="color:var(--gold)">${euro(t.remaining)}</b></div><div class="mini">Erfasste variable Ausgaben: ${euro(t.variable)}</div>`;
- let recent=monthEntries(month);document.getElementById('recent').innerHTML=recent.length?recent.slice(0,4).map(e=>txHtml(e)).join(''):'<div class="empty">Noch keine Buchungen in diesem Monat. Erfasse deine erste Ausgabe.</div>';
- let fm=document.getElementById('filterMonth').value||month,fe=monthEntries(fm);document.getElementById('allTransactions').innerHTML=fe.length?fe.map(e=>txHtml(e,true)).join(''):'<div class="empty">In diesem Monat gibt es noch keine Buchungen.</div>';
+ let recent=monthEntries(month).filter(e=>e.type!=='allocation');document.getElementById('recent').innerHTML=recent.length?recent.slice(0,4).map(e=>txHtml(e)).join(''):'<div class="empty">Noch keine Buchungen in diesem Monat. Erfasse deine erste Ausgabe.</div>';
+ let fm=document.getElementById('filterMonth').value||month,fe=monthEntries(fm).filter(e=>e.type!=='allocation');document.getElementById('allTransactions').innerHTML=fe.length?fe.map(e=>txHtml(e,true)).join(''):'<div class="empty">In diesem Monat gibt es noch keine Buchungen.</div>';
  let s=document.getElementById('statsMonth').value||month,st=monthTotals(s);
  document.getElementById('statsIncome').textContent=euro(plan.income+st.extraIncome);document.getElementById('statsSpent').textContent=euro(st.totalExpense);document.getElementById('statsSavings').textContent=euro(plan.savingsCash+plan.savingsETF);document.getElementById('statsRemaining').textContent=euro(st.remaining);
  let cats={};monthEntries(s).filter(e=>e.type==='expense').forEach(e=>cats[e.category]=(cats[e.category]||0)+Number(e.amount));let pairs=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
  document.getElementById('categoryStats').innerHTML=pairs.length?pairs.map(([n,v])=>`<div class="budgetrow"><span>${esc(n)}</span><b>${euro(v)}</b></div><div class="bar"><i style="width:${Math.min(100,v/Math.max(1,st.totalExpense)*100)}%"></i></div>`).join(''):'<div class="empty">Noch keine Ausgaben erfasst.</div>';
  document.getElementById('savingsCard').innerHTML=`<div class="goal"><b>Tagesgeld</b><strong>${euro(plan.savingsCash)} / Monat</strong></div><p class="muted">Geplante Einzahlung pro Jahr: ${euro(plan.savingsCash*12)}</p><div class="bar"><i style="width:${(plan.savingsCash+plan.savingsETF)?plan.savingsCash/(plan.savingsCash+plan.savingsETF)*100:0}%"></i></div><br><div class="goal"><b>ETF-Sparplan</b><strong>${euro(plan.savingsETF)} / Monat</strong></div><p class="muted">Geplante Einzahlung pro Jahr: ${euro(plan.savingsETF*12)}</p><div class="bar"><i style="width:${(plan.savingsCash+plan.savingsETF)?plan.savingsETF/(plan.savingsCash+plan.savingsETF)*100:0}%"></i></div><hr style="border-color:#315157;margin:20px 0"><div class="eyebrow">Geplante Sparleistung im Jahr</div><div class="balance" style="font-size:30px">${euro((plan.savingsCash+plan.savingsETF)*12)}</div><p class="muted">Ohne angenommene Wertentwicklung.</p>`;
  document.getElementById('variablePool').textContent=euro(variablePool());document.getElementById('allocatedTotal').textContent=euro(allocated);document.getElementById('unallocated').textContent=euro(variablePool()-allocated);
- document.getElementById('envelopeCards').innerHTML=envelopeNames.map((n,i)=>{let q=envelopeStats(n,month);return `<div class="env"><h3>${n}</h3><div class="amount">${euro(q.left)}</div><div class="meta">Übertrag: ${euro(q.carry)}<br>Monatsbudget: ${euro(q.budget)}<br>Ausgegeben: ${euro(q.total)}<br>Bargeld: ${euro(q.cash)} · Karte: ${euro(q.card)}</div><div class="bar" style="margin-top:9px"><i style="width:${q.budget>0?Math.min(100,q.total/q.budget*100):0}%"></i></div><label class="mini" for="envBudget${i}">Monatsbudget (€)</label><input id="envBudget${i}" type="number" min="0" step="0.01" value="${Number(envelopeBudgets[n]||0)}"></div>`}).join('')+`<button class="btn full" onclick="saveEnvelopeBudgets()">Umschlagbudgets speichern</button>`;
+ document.getElementById('envelopeCards').innerHTML=envelopeNames.map((n,i)=>{let q=envelopeStats(n,month);return `<div class="env"><h3>${esc(n)}</h3><div class="txactions"><button onclick="renameEnvelope('${esc(n).replaceAll("'","\\'")}')">Umbenennen</button><button onclick="removeEnvelope('${esc(n).replaceAll("'","\\'")}')">Entfernen</button></div><div class="amount">${euro(q.left)}</div><div class="meta">Übertrag: ${euro(q.carry)}<br>Monatsbudget: ${euro(q.budget)}<br>Ausgegeben: ${euro(q.total)}<br>Bargeld: ${euro(q.cash)} · Karte: ${euro(q.card)}</div><div class="bar" style="margin-top:9px"><i style="width:${q.budget>0?Math.min(100,q.total/q.budget*100):0}%"></i></div><label class="mini" for="envBudget${i}">Monatsbudget (€)</label><input id="envBudget${i}" type="number" min="0" step="0.01" value="${Number(envelopeBudgetHistory[month]?.[n]??envelopeBudgets[n]??0)}"></div>`}).join('')+`<button class="btn full" onclick="saveEnvelopeBudgets()">Umschlagbudgets speichern</button>`;
+ document.getElementById('extraPoolBalance').textContent=euro(extraPoolBalance(month));document.getElementById('allocationHistory').textContent=monthEntries(month).filter(e=>e.type==='allocation').length?'Verteilte Beträge werden im jeweiligen Umschlag-Verlauf angezeigt.':'';refreshTargetOptions();
  document.getElementById('dashboardEnvelopes').innerHTML=envelopeNames.map(n=>{let q=envelopeStats(n,month);return `<div class="env"><h3>${n}</h3><div class="amount">${euro(q.left)}</div><div class="meta">inkl. Übertrag<br>Monatsbudget ${euro(q.budget)}<br>Bargeld ${euro(q.cash)} · Karte ${euro(q.card)}</div></div>`}).join('');
- document.getElementById('envelopeActivity').innerHTML=envelopeNames.map(n=>{let q=envelopeStats(n,s);return `<div class="budgetrow"><span>${n}</span><b>${euro(q.total)}</b></div><div class="mini">Bargeld ${euro(q.cash)} · Kartenzahlung ${euro(q.card)}</div>`}).join('');
+ document.getElementById('envelopeActivity').innerHTML=envelopeNames.map(n=>{let q=envelopeStats(n,s);return `<div class="budgetrow"><span>${esc(n)}</span><b>${euro(q.total)}</b></div><div class="mini">Bargeld ${euro(q.cash)} · Kartenzahlung ${euro(q.card)}</div>`}).join('');
  let histStart=addMonths(s,-5),histMonths=Array.from({length:6},(_,i)=>addMonths(histStart,i));
  document.getElementById('envelopeHistory').innerHTML=envelopeNames.map(n=>`<div style="margin-bottom:15px"><b>${esc(n)}</b>${histMonths.map(m=>{let q=envelopeStats(n,m);return `<div class="budgetrow"><span>${monthLabel(m)} · Restbestand</span><b>${euro(q.left)}</b></div>`}).join('')}</div>`).join('');
  fillPlan();
